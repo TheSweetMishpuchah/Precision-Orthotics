@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Precision Orthotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .faq-item { background:linear-gradient(135deg,var(--sky-100),#fff); margin-bottom:14px; border-radius:14px; box-shadow:var(--shadow-sm); overflow:hidden; border:1px solid #fff; }
+    .faq-q { padding:18px 56px 18px 22px; font-size:1.12rem; font-weight:600; color:var(--blue-700); cursor:pointer; position:relative; }
+    .faq-q::after { content:"+"; position:absolute; right:22px; top:50%; transform:translateY(-50%); font-size:1.5rem; color:var(--blue-500); transition:transform .3s; }
+    .faq-item.active .faq-q::after { transform:translateY(-50%) rotate(45deg); }
+    .faq-a { max-height:0; overflow:hidden; padding:0 22px; color:var(--muted); font-size:1rem; line-height:1.65; transition:max-height .4s ease, padding .3s; }
+    .faq-item.active .faq-a { max-height:400px; padding:0 22px 20px; }
+  </style>
+</head>
+<body>
+  <div class="cloud-bg"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header"></header>
+
+  <section class="section">
+    <div class="container center-narrow">
+      <div class="text-center reveal in">
+        <span class="eyebrow">Help Center</span>
+        <h2>Frequently Asked Questions</h2>
+        <p class="lead">Everything you need to know about ordering, insurance, and breaking in your orthotics.</p>
+      </div>
+      <div id="faq-list" class="reveal"></div>
+
+      <div class="card" style="margin-top:30px;text-align:center;">
+        <h3>Still have questions?</h3>
+        <p style="color:var(--muted);margin:8px 0 18px;">We're happy to help — reach out any time.</p>
+        <a href="contact.html" class="btn btn-primary">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer"></footer>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      const list = document.getElementById("faq-list");
+      list.innerHTML = PO.CFG.faq.map(item => `
+        <div class="faq-item">
+          <div class="faq-q">${PO.esc(item.q)}</div>
+          <div class="faq-a">${PO.esc(item.a)}</div>
+        </div>`).join("");
+      list.querySelectorAll(".faq-q").forEach(q => q.addEventListener("click", () => q.parentElement.classList.toggle("active")));
+    })();
+  </script>
+</body>
+</html>

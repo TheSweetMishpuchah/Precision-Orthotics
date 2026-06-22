@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Precision Orthotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .contact-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin-bottom:30px; }
+    .c-card { text-align:center; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .c-ico { width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem; }
+    .ic-phone{background:#E6F1FB;color:#185FA5;} .ic-ig{background:#FBEAF0;color:#993556;}
+    .ic-mail{background:#E1F5EE;color:#0F6E56;} .ic-loc{background:#FAEEDA;color:#854F0B;}
+    .c-label{font-size:.72rem;font-weight:700;color:#8a9aaa;text-transform:uppercase;letter-spacing:.07em;}
+    .c-val{font-size:.95rem;color:var(--ink);word-break:break-word;} .c-val a{color:var(--blue-600);text-decoration:none;}
+  </style>
+</head>
+<body>
+  <div class="cloud-bg"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header"></header>
+
+  <section class="section">
+    <div class="container center-narrow">
+      <div class="text-center reveal in">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Contact Us</h2>
+        <p class="lead">We'd love to hear from you — reach out any way you like.</p>
+      </div>
+
+      <div class="contact-grid reveal" id="contact-cards"></div>
+
+      <div class="card reveal" id="contact-form-card">
+        <h3 style="margin-bottom:6px;">Send us a message</h3>
+        <p style="color:var(--muted);margin-bottom:18px;">Fill out the form and we'll get back to you. You'll get a confirmation by email too.</p>
+        <form id="contact-form">
+          <div class="form-row">
+            <div class="field"><label class="flabel">Your name <span class="req">*</span></label><input class="input" id="ct-name" required></div>
+            <div class="field"><label class="flabel">Your email <span class="req">*</span></label><input class="input" type="email" id="ct-email" required></div>
+          </div>
+          <div class="field"><label class="flabel">Message <span class="req">*</span></label><textarea class="input" id="ct-msg" required placeholder="How can we help?"></textarea></div>
+          <button class="btn btn-primary btn-block" type="submit"><i class="ti ti-send"></i> Send message</button>
+        </form>
+      </div>
+
+      <div class="card text-center hidden reveal in" id="contact-success">
+        <div style="font-size:3rem;color:#27ae60;"><i class="ti ti-circle-check"></i></div>
+        <h3>Message sent — thank you!</h3>
+        <p style="color:var(--muted);max-width:440px;margin:8px auto 0;">We've received your message and sent a confirmation to your email. We'll be in touch soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer"></footer>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/contact.js"></script>
+</body>
+</html>

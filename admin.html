@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Precision Orthotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .admin-tabs { display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap; }
+    .admin-tabs button { padding:11px 22px; border:2px solid var(--sky-200); background:#fff; border-radius:999px; font-weight:600; color:var(--muted); cursor:pointer; font-family:var(--font-body); }
+    .admin-tabs button.active { background:var(--blue-600); color:#fff; border-color:var(--blue-600); }
+    .adm-row { border:1px solid var(--sky-200); border-radius:14px; padding:16px 18px; margin-bottom:14px; background:#fff; }
+    .adm-row .ar-top { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center; }
+    .adm-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .btn-sm { padding:8px 16px; font-size:.88rem; }
+    .btn-danger { background:#fdeaea; color:#c0392b; border:2px solid #f4c4c4; }
+    .btn-success { background:#e6f7ee; color:#1c7a45; border:2px solid #bce6cf; }
+    .pill { font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase; }
+    .pill-pending{background:#fff3d6;color:#8a5a00;} .pill-approved{background:#d8f5e3;color:#1c7a45;} .pill-rejected{background:#fdeaea;color:#c0392b;}
+    .pill-admin{background:#e0ecff;color:#1e54a8;} .pill-customer{background:#eef2f5;color:#5a6a78;}
+  </style>
+</head>
+<body>
+  <div class="cloud-bg"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header"></header>
+
+  <section class="section">
+    <div class="container">
+      <div id="admin-gate" class="auth-wrap card text-center">
+        <div class="spinner dark"></div>
+        <p style="margin-top:12px;color:var(--muted);">Checking admin access…</p>
+      </div>
+
+      <div id="admin-panel" class="hidden">
+        <span class="eyebrow">Admin Dashboard</span>
+        <h2 style="margin-bottom:20px;">Manage your site</h2>
+        <div class="admin-tabs">
+          <button class="active" data-tab="reviews"><i class="ti ti-star"></i> Reviews <span id="rev-count"></span></button>
+          <button data-tab="accounts"><i class="ti ti-users"></i> Accounts</button>
+        </div>
+
+        <div id="tab-reviews">
+          <div class="card">
+            <h3 style="margin-bottom:6px;">Customer reviews</h3>
+            <p style="color:var(--muted);font-size:.92rem;margin-bottom:18px;">Approve reviews to publish them on the homepage, or discard ones you don't want.</p>
+            <div id="reviews-admin"></div>
+          </div>
+        </div>
+
+        <div id="tab-accounts" class="hidden">
+          <div class="card">
+            <h3 style="margin-bottom:6px;">Customer accounts</h3>
+            <p style="color:var(--muted);font-size:.92rem;margin-bottom:18px;">Help customers with account issues — change their role, reset a password, or remove an account.</p>
+            <div id="accounts-admin"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer"></footer>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

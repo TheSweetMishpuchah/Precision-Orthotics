@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — Precision Orthotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .acct-grid { display:grid; grid-template-columns: 1fr 1fr; gap:22px; align-items:start; }
+    @media (max-width:860px){ .acct-grid{ grid-template-columns:1fr; } }
+    .order-row { border:1px solid var(--sky-200); border-radius:14px; padding:16px 18px; margin-bottom:14px; background:rgba(255,255,255,.7); }
+    .order-row .or-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .status-chip { font-size:.75rem; font-weight:700; padding:4px 11px; border-radius:99px; text-transform:uppercase; letter-spacing:.05em; }
+    .status-received { background:#fff3d6; color:#8a5a00; }
+    .status-paid { background:#d8f5e3; color:#1c7a45; }
+    .status-shipped { background:#dbeafe; color:#1e54a8; }
+    .or-detail { font-size:.9rem; color:var(--muted); margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="cloud-bg"><span></span><span></span><span></span><span></span></div>
+  <header id="site-header"></header>
+
+  <!-- LOGGED OUT: auth -->
+  <section class="section" id="auth-section">
+    <div class="container">
+      <div class="auth-wrap card reveal in">
+        <div class="text-center" style="margin-bottom:18px;">
+          <h2>Welcome</h2>
+          <p style="color:var(--muted);" id="auth-msg">Sign in or create an account to order and track your orthotics.</p>
+        </div>
+        <div class="auth-tabs">
+          <button id="tab-login" class="active">Sign In</button>
+          <button id="tab-register">Create Account</button>
+        </div>
+
+        <form id="login-form">
+          <div class="field"><label class="flabel">Email</label><input class="input" type="email" id="li-email" required></div>
+          <div class="field"><label class="flabel">Password</label><input class="input" type="password" id="li-pass" required></div>
+          <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+        </form>
+
+        <form id="register-form" class="hidden">
+          <div class="field"><label class="flabel">Full name</label><input class="input" id="rg-name" required></div>
+          <div class="field"><label class="flabel">Email</label><input class="input" type="email" id="rg-email" required></div>
+          <div class="field"><label class="flabel">Password</label><input class="input" type="password" id="rg-pass" required minlength="6"></div>
+          <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+        </form>
+        <p id="demo-hint" style="font-size:.8rem;color:var(--muted);text-align:center;margin-top:16px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGGED IN: dashboard -->
+  <section class="section hidden" id="dash-section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px;">
+        <div>
+          <span class="eyebrow">My Account</span>
+          <h2 id="welcome-name"></h2>
+        </div>
+        <button class="btn btn-ghost" id="logout-btn"><i class="ti ti-logout"></i> Sign out</button>
+      </div>
+      <div class="acct-grid">
+        <div class="card">
+          <h3 style="margin-bottom:6px;"><i class="ti ti-package"></i> Order history</h3>
+          <p style="color:var(--muted);font-size:.92rem;margin-bottom:16px;">Track your orders and reorder anytime.</p>
+          <div id="orders-list"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:6px;"><i class="ti ti-files"></i> My saved orthotic forms</h3>
+          <p style="color:var(--muted);font-size:.92rem;margin-bottom:16px;">Your saved customizations — reorder the same pair in one click, no need to retake the quiz.</p>
+          <div id="forms-list"></div>
+          <a href="quiz.html" class="btn btn-ghost btn-block" style="margin-top:8px;"><i class="ti ti-plus"></i> Create a new form (take the quiz)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer"></footer>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/account.js"></script>
+</body>
+</html>
